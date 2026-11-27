@@ -25,6 +25,7 @@ import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
+import androidx.core.graphics.ColorUtils;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentStatePagerAdapterMenuWorkaround;
@@ -90,7 +91,7 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
         youtubeRestrictedModeEnabledKey = getString(R.string.youtube_restricted_mode_enabled);
         youtubeRestrictedModeEnabled = prefs.getBoolean(youtubeRestrictedModeEnabledKey, false);
         mainTabsPositionKey = getString(R.string.main_tabs_position_key);
-        mainTabsPositionBottom = prefs.getBoolean(mainTabsPositionKey, false);
+        mainTabsPositionBottom = prefs.getBoolean(mainTabsPositionKey, true);
     }
 
     @Override
@@ -124,10 +125,11 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
             setupTabs();
         }
 
-        final boolean newMainTabsPosition = prefs.getBoolean(mainTabsPositionKey, false);
+        final boolean newMainTabsPosition = prefs.getBoolean(mainTabsPositionKey, true);
         if (mainTabsPositionBottom != newMainTabsPosition) {
             mainTabsPositionBottom = newMainTabsPosition;
             updateTabLayoutPosition();
+            updateTabsIconAndDescription();
         }
     }
 
@@ -210,8 +212,26 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
                 final Tab tab = tabsList.get(i);
                 tabToSet.setIcon(tab.getTabIconRes(requireContext()));
                 tabToSet.setContentDescription(tab.getTabName(requireContext()));
+                tabToSet.setText(getBottomTabLabel(tab));
             }
         }
+    }
+
+    @Nullable
+    private String getBottomTabLabel(@NonNull final Tab tab) {
+        if (!mainTabsPositionBottom) {
+            return null;
+        }
+        if (tab instanceof Tab.DefaultKioskTab) {
+            return getString(R.string.tab_label_home);
+        } else if (tab instanceof Tab.FeedTab) {
+            return getString(R.string.tab_label_feed);
+        } else if (tab instanceof Tab.SubscriptionsTab) {
+            return getString(R.string.tab_label_channels);
+        } else if (tab instanceof Tab.BookmarksTab) {
+            return getString(R.string.tab_label_library);
+        }
+        return null;
     }
 
     private void updateTitleForTab(final int tabPosition) {
@@ -252,8 +272,18 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
                 ? ThemeHelper.resolveColorFromAttr(requireContext(), android.R.attr.colorAccent)
                 : Color.WHITE;
         tabLayout.setTabRippleColor(ColorStateList.valueOf(iconColor).withAlpha(32));
-        tabLayout.setTabIconTint(ColorStateList.valueOf(iconColor));
-        tabLayout.setSelectedTabIndicatorColor(iconColor);
+        if (bottom) {
+            // YouTube-like bottom bar: highlighted selected tab, dimmed others, no indicator
+            final ColorStateList tabColors = new ColorStateList(
+                    new int[][] {new int[] {android.R.attr.state_selected}, new int[] {}},
+                    new int[] {iconColor, ColorUtils.setAlphaComponent(iconColor, 153)});
+            tabLayout.setTabIconTint(tabColors);
+            tabLayout.setTabTextColors(tabColors);
+            tabLayout.setSelectedTabIndicatorColor(Color.TRANSPARENT);
+        } else {
+            tabLayout.setTabIconTint(ColorStateList.valueOf(iconColor));
+            tabLayout.setSelectedTabIndicatorColor(iconColor);
+        }
     }
 
     @Override

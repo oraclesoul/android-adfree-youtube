@@ -1,3 +1,13 @@
+> **Personal build of [NewPipe](https://github.com/TeamNewPipe/NewPipe) 0.29.3 for Android phones (Android 6+, tested on Android 12).**
+> The app source here is unmodified upstream NewPipe (GPL-3.0); only this note was added. All credit goes to the NewPipe team.
+>
+> **Android:** download `app-debug.apk` from the [Releases](../../releases) page and install it (allow "Install unknown apps" for your browser/file manager). It installs as "NewPipe Debug" next to the official app. It has no ads, background play, downloads and popup player, and needs no Google account.
+> If YouTube shows "confirm you're not a bot", switch between Wi-Fi and mobile data or wait a while, then tap Retry.
+>
+> **iPhone (iOS 18+, iPhone XS or newer):** NewPipe is Android-only. Use the open-source [Yattee](https://github.com/yattee/yattee) app instead, sideloaded with [AltStore](https://altstore.io): add the source `https://raw.githubusercontent.com/yattee/yattee/main/altstore-source.json` in AltStore and install Yattee (or download `Yattee-*-iOS.ipa` from its [releases](https://github.com/yattee/yattee/releases) and sideload it with AltStore/Sideloadly using your Apple ID; free Apple IDs must re-sign every 7 days). In Yattee, add an Invidious or Piped instance as the YouTube source.
+>
+> Using third-party YouTube clients may violate YouTube's Terms of Service. Use at your own risk.
+
 <p align="center"><a href="https://newpipe.net"><img src="/assets/new_pipe_icon_5.png" width="150"></a></p> 
 <h2 align="center"><b>NewPipe</b></h2>
 <h4 align="center">A libre lightweight streaming front-end for Android.</h4>

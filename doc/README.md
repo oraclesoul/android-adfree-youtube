@@ -1,5 +1,5 @@
 > **Personal build of [NewPipe](https://github.com/TeamNewPipe/NewPipe) 0.29.3 for Android phones (Android 6+, tested on Android 12).**
-> The app source here is unmodified upstream NewPipe (GPL-3.0); only this note was added. All credit goes to the NewPipe team.
+> This is NewPipe (GPL-3.0) with only cosmetic changes: a YouTube-style look (bottom tab bar, full-width video cards with channel avatars, neutral light/dark colors). Functionality is unchanged. It is not affiliated with or endorsed by YouTube/Google and uses no YouTube logos. All credit goes to the NewPipe team.
 >
 > **Android:** download `app-debug.apk` from the [Releases](../../releases) page and install it (allow "Install unknown apps" for your browser/file manager). It installs as "NewPipe Debug" next to the official app. It has no ads, background play, downloads and popup player, and needs no Google account.
 > If YouTube shows "confirm you're not a bot", switch between Wi-Fi and mobile data or wait a while, then tap Retry.
